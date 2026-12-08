@@ -10,6 +10,8 @@ A starting point for embedded firmware projects developed with [PlatformIO](http
 - Clean `src/` / `include/` / `lib/` structure
 - Example main firmware with serial logging
 - GitHub Actions CI that builds the firmware
+- Automatically copies `firmware.bin` to `dist/`
+- On version tags (`v*`), attaches the binary to a GitHub Release
 - Content template for the personal website project collection
 
 ## Quick start
@@ -25,6 +27,33 @@ pio run -t upload
 pio device monitor
 ```
 
+## Getting the `.bin` for the online flasher
+
+After a successful build the binary is at:
+
+```
+.pio/build/esp32dev/firmware.bin
+```
+
+The CI workflow also copies it to:
+
+```
+dist/firmware.bin
+```
+
+You can download the artifact from the Actions run, or use the file directly with the ESP32 updater on the website.
+
+### Automatic GitHub Release
+
+Push a version tag to create a release with the binary attached:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow will build, place the bin in `dist/`, and publish it as a release asset. That URL can be used by the online flasher.
+
 ## Structure
 
 ```
@@ -33,9 +62,10 @@ pio device monitor
 │   └── main.cpp
 ├── include/
 ├── lib/
+├── dist/                      # created by CI (firmware.bin)
 ├── .github/workflows/build.yml
 └── website/
-    └── project.md          # copy into your site content collection
+    └── project.md              # copy into your site content collection
 ```
 
 ## Website
