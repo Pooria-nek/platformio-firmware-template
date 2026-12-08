@@ -10,9 +10,9 @@ A starting point for embedded firmware projects developed with [PlatformIO](http
 - Clean `src/` / `include/` / `lib/` structure
 - Example main firmware with serial logging
 - GitHub Actions CI that builds the firmware
-- Automatically copies `firmware.bin` to `dist/`
+- Copies `firmware.bin` to `dist/`
 - On version tags (`v*`), attaches the binary to a GitHub Release
-- Content template for the personal website project collection
+- Website project content template (with image support)
 
 ## Quick start
 
@@ -35,24 +35,24 @@ After a successful build the binary is at:
 .pio/build/esp32dev/firmware.bin
 ```
 
-The CI workflow also copies it to:
-
-```
-dist/firmware.bin
-```
-
-You can download the artifact from the Actions run, or use the file directly with the ESP32 updater on the website.
+The CI workflow also copies it to `dist/firmware.bin`.
 
 ### Automatic GitHub Release
-
-Push a version tag to create a release with the binary attached:
 
 ```bash
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The workflow will build, place the bin in `dist/`, and publish it as a release asset. That URL can be used by the online flasher.
+The workflow builds, places the bin in `dist/`, and publishes it as a release asset. That URL can be used by the online flasher.
+
+## Website
+
+`website/project.md` matches the current project template on the site (including optional cover and inline images).
+
+1. Put images in the website’s `public/images/` folder.
+2. Copy `website/project.md` to `src/content/projects/` on the site repo.
+3. Fill in the frontmatter and set `draft: false`.
 
 ## Structure
 
@@ -62,12 +62,9 @@ The workflow will build, place the bin in `dist/`, and publish it as a release a
 │   └── main.cpp
 ├── include/
 ├── lib/
-├── dist/                      # created by CI (firmware.bin)
+├── dist/                      # created by CI
 ├── .github/workflows/build.yml
+├── scripts/copy-bin.sh
 └── website/
-    └── project.md              # copy into your site content collection
+    └── project.md
 ```
-
-## Website
-
-The file `website/project.md` matches the project template used on [pooria-nek.github.io](https://pooria-nek.github.io). Copy it into `src/content/projects/` of the site repo when you want to publish the project.
